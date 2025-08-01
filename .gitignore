@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abertura de Armário</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+    input {
+      padding: 0.5rem;
+      font-size: 1rem;
+      width: 80%;
+      margin-bottom: 1rem;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Entrega para qual casa?</h2>
+    <input type="text" id="casa" placeholder="Número da casa" />
+    <br />
+    <button onclick="abrirPorta()">🔓 Abrir Porta</button>
+    <p id="mensagem"></p>
+  </div>
+
+  <script>
+    function abrirPorta() {
+      const casa = document.getElementById("casa").value;
+      if (!casa) {
+        document.getElementById("mensagem").textContent = "Por favor, insira o número da casa.";
+        return;
+      }
+
+      // Aqui você pode substituir o fetch por um comando real para acionar o sistema
+      fetch("https://seuservidor.com/api/abrir?casa=" + encodeURIComponent(casa))
+        .then(res => res.ok ? "Porta aberta com sucesso." : "Falha ao abrir.")
+        .then(msg => {
+          document.getElementById("mensagem").textContent = msg;
+        })
+        .catch(() => {
+          document.getElementById("mensagem").textContent = "Erro de conexão.";
+        });
+    }
+  </script>
+</body>
+</html>
